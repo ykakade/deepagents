@@ -16,8 +16,8 @@
 #   --help, -h     Show this help message and exit
 #   --version, -v  Print installer version and exit
 #
-# By default, the installer uses uv's `allow` pre-release strategy so stable
-# deepagents-code releases that pin a pre-release dependency can resolve.
+# Prefer stable releases by default. Allowing pre-releases for every dependency
+# can install incompatible development builds, such as httpx 1.0.dev6.
 # DEEPAGENTS_CODE_VERSION and an explicit DEEPAGENTS_CODE_PRERELEASE are mutually
 # exclusive: an exact pin already selects a single version, so setting both is an
 # error.
@@ -60,7 +60,7 @@
 #     (mutually exclusive with DEEPAGENTS_CODE_PRERELEASE)
 #   DEEPAGENTS_CODE_PRERELEASE — uv pre-release strategy applied when
 #     resolving the latest version: disallow, allow, if-necessary, explicit,
-#     or if-necessary-or-explicit (default: allow; explicitly setting it is
+#     or if-necessary-or-explicit (default: if-necessary; setting it explicitly is
 #     mutually exclusive with DEEPAGENTS_CODE_VERSION)
 #   DEEPAGENTS_CODE_PYTHON — Python version to use (default: 3.14)
 #   DEEPAGENTS_CODE_YES — set to 1 to accept an available update without
@@ -140,7 +140,7 @@ Environment variables:
     (mutually exclusive with DEEPAGENTS_CODE_PRERELEASE)
   DEEPAGENTS_CODE_PRERELEASE — uv pre-release strategy applied when
     resolving the latest version: disallow, allow, if-necessary, explicit,
-    or if-necessary-or-explicit (default: allow; explicitly setting it is
+    or if-necessary-or-explicit (default: if-necessary; setting it explicitly is
     mutually exclusive with DEEPAGENTS_CODE_VERSION)
   DEEPAGENTS_CODE_PYTHON — Python version to use (default: 3.14)
   DEEPAGENTS_CODE_YES — set to 1 to accept an available update without
@@ -1330,7 +1330,7 @@ if [ -n "$POSITIONAL_TARGET" ]; then
   fi
   VERSION="$POSITIONAL_TARGET"
 fi
-PRERELEASE="${PRERELEASE_REQUESTED:-allow}"
+PRERELEASE="${PRERELEASE_REQUESTED:-if-necessary}"
 PYTHON_REQUESTED=false
 if [[ -n "${DEEPAGENTS_CODE_PYTHON:-}" ]]; then
   PYTHON_REQUESTED=true

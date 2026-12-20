@@ -576,6 +576,19 @@ def test_install_script_rejects_invalid_version(
     assert "DEEPAGENTS_CODE_VERSION" in proc.stderr
 
 
+@pytest.mark.parametrize("strategy", [None, *PRERELEASE_STRATEGIES])
+def test_install_script_prerelease_strategy(
+    tmp_path: Path, strategy: str | None
+) -> None:
+    """Prefer stable dependencies on fresh installs unless the user opts in."""
+    env = {"DEEPAGENTS_CODE_PRERELEASE": strategy} if strategy else {}
+    proc, args_path = _invoke(tmp_path, env, installed_version=None)
+
+    assert proc.returncode == 0, proc.stderr
+    args = args_path.read_text().splitlines()
+    assert args[args.index("--prerelease") + 1] == (strategy or "if-necessary")
+
+
 def test_install_script_rejects_version_and_prerelease_together(
     tmp_path: Path,
 ) -> None:
